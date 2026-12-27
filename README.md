@@ -19,9 +19,16 @@ Een personage bestaat uit:
 - **Background:** wat het personage deed voor het een avonturier werd.
 - **Class:** de rol in de groep, zoals fighter, wizard of cleric.
 - **Level:** van 1 tot 20.
-- **Attributes:** zes modifiers, namelijk Strength, Dexterity, Constitution, Intelligence, Wisdom en Charisma. Met een score van -1 tot 5.
+- **Attributes:** zes modifiers, 
+    - Strength, 
+    - Dexterity, 
+    - Constitution, 
+    - Intelligence, 
+    - Wisdom,  
+    - Charisma. 
+    - Elk met een score van -1 tot 5.
 - **Armor Class:** ook wel AC genoemd. Bepaald hoe sterk uw armor is. Dus hoe hoger deze value hoe moeilijker je kan gehit worden.
-- **Health Points:** ook wel HP genoemd bepaald hoeveel leventjes je Character heeft.
+- **Max Health Points:** ook wel HP genoemd bepaald hoeveel leventjes je Character maximaal heeft.
 - **Speler:** de speler die dit personage speelt (*en dus ook mag aanpassen feature nog in debate*)
 
 ### Spelers

@@ -13,16 +13,16 @@ def create_tables(db_path):
 
     connection.execute("""
                        
-                       CREATE TABLE "player" (
+                       CREATE TABLE IF NOT EXISTS "player" (
                        	"id"	INTEGER,
                        	"name"	INTEGER NOT NULL,
-                       	"discord"	INTEGER,
-                       	PRIMARY KEY("Id")
+                       	"discord"	TEXT,
+                       	PRIMARY KEY("id")
                        )
                        """)
 
     connection.execute("""
-            CREATE TABLE "character" (
+            CREATE TABLE IF NOT EXISTS "character" (
         	"id"	INTEGER,
         	"name"	TEXT NOT NULL,
         	"ancestry"	TEXT NOT NULL,
@@ -48,14 +48,6 @@ def create_tables(db_path):
     connection.commit()
     connection.close()
         
-        
-        
 
-       
 
-        
-
-        }
-
----
 
