@@ -15,7 +15,7 @@ def create_tables(db_path):
                        
                        CREATE TABLE IF NOT EXISTS "player" (
                        	"id"	INTEGER,
-                       	"name"	INTEGER NOT NULL,
+                       	"name"	TEXT NOT NULL,
                        	"discord"	TEXT,
                        	PRIMARY KEY("id")
                        )
