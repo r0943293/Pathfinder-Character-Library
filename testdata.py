@@ -1,2 +1,1 @@
-# -*- coding: utf-8 -*-
-
+DB_PATH = "pathfinder.db"

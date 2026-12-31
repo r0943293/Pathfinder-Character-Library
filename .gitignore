@@ -222,5 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Pathfinder Character Library
 *.db
-config.ini
+settings.py
+characters.csv
