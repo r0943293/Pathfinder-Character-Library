@@ -69,8 +69,18 @@ python main.py
 ```
 
 ### Database
-De app gebruikt een SQLite-database. Als het bestand nog niet bestaat, maakt de app het zelf aan met lege tabellen. Met `python testdata.py` vul je een lege database met voorbeelddata.
+De app gebruikt een SQLite-database.
 
+**Met de voorbeelddatabase:** `example.db` zit niet in Git en wordt apart meegeleverd. Ze bevat 12 spelers en 55 characters.
+
+1. Zet `example.db` in de map `Pathfinder-Character-Library`, naast `main.py`.
+2. Zet het volledige pad naar dat bestand in `settings.py`, bijvoorbeeld:
+```python
+db_path = "C:/path/to/Pathfinder-Character-Library/example.db"
+```
+3. Start de app met `python main.py`.
+
+**Met een nieuwe database:** vul een pad in naar een bestand dat nog niet bestaat. De app maakt het zelf aan met lege tabellen. Met `python testdata.py` vul je het met dezelfde voorbeelddata.
 Er zijn twee tabellen:
 
 - **player:** id, name, discord (uniek)
@@ -82,3 +92,20 @@ De locatie van de database staat in `settings.py`. Dit bestand zit niet in Git, 
 db_path = "C:/path/to/Pathfinder-Character-Library/pathfinder.db"
 ```
 Vervang dit door het volledige pad op jouw computer, met `/` in plaats van `\`. De map moet al bestaan.
+
+## Gebruik
+Na het starten toont de app een menu. Typ het nummer van je keuze en druk op Enter:
+```
+1. Show players
+2. Add player
+3. Show characters
+4. Show character details
+5. Add character
+6. Edit character
+7. Export characters to CSV
+0. Exit
+```
+- **Character toevoegen:** voeg eerst de speler toe, want je hebt het ID van de speler nodig.
+- **Character aanpassen:** de app toont bij elk veld de huidige waarde. Druk op Enter om die te behouden, of typ een nieuwe waarde.
+- **Exporteren:** het rapport `characters.csv` komt in de map van waaruit je de app start. Je kan het openen in Excel.
+- **Foute invoer:** typ je tekst waar een getal moet staan, dan vraagt de app het opnieuw. Waarden die niet mogen, zoals level 25, worden niet opgeslagen.
