@@ -29,7 +29,7 @@ Een personage bestaat uit:
     - Elk met een score van -1 tot 5.
 - **Armor Class:** ook wel AC genoemd. Bepaald hoe sterk uw armor is. Dus hoe hoger deze value hoe moeilijker je kan gehit worden.
 - **Max Health Points:** ook wel HP genoemd bepaald hoeveel leventjes je Character maximaal heeft.
-- **Speler:** de speler die dit personage speelt (*en dus ook mag aanpassen feature nog in debate*)
+- **Speler:** de speler die dit personage speelt
 
 ### Spelers
 
