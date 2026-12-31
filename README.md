@@ -42,21 +42,43 @@ Een personage bestaat uit:
 - Character Creation
     - Aanmaken Characters
     - Opslaan Characters
-    - Aanpassen Characters 
-   
-- Overzicht zien van alle Characters met bepaalde filters
-    - zoals op HP of op level gesorteerd
-    
+    - Aanpassen Characters
+
+- Overzicht zien van alle Characters
+    - Alle details van één Character bekijken
+
 - Spelers
     - Aanmaken van spelers
-    - Aanpassen van speler info
-    
+    - Overzicht zien van alle spelers
+
 - Exporteren
-    -1 of meerdere Characters exporteren naar CSV.
+    - Alle Characters exporteren naar CSV (`characters.csv`)
 
 ## Installatie
-
+```
+git clone https://github.com/r0943293/Pathfinder-Character-Library.git
+cd Pathfinder-Character-Library
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy settings.example.py settings.py
+```
+Vul daarna het pad naar de database in `settings.py` in (zie Instellingenbestand) en start de app:
+```
+python main.py
+```
 
 ### Database
+De app gebruikt een SQLite-database. Als het bestand nog niet bestaat, maakt de app het zelf aan met lege tabellen. Met `python testdata.py` vul je een lege database met voorbeelddata.
+
+Er zijn twee tabellen:
+
+- **player:** id, name, discord (uniek)
+- **character:** id, name, ancestry, heritage, background, character_class, level, strength, dexterity, constitution, intelligence, wisdom, charisma, armor_class, max_hp, player_id (verwijst naar player)
 
 ### Instellingenbestand
+De locatie van de database staat in `settings.py`. Dit bestand zit niet in Git, `settings.example.py` is het voorbeeld:
+```python
+db_path = "C:/path/to/Pathfinder-Character-Library/pathfinder.db"
+```
+Vervang dit door het volledige pad op jouw computer, met `/` in plaats van `\`. De map moet al bestaan.
