@@ -15,4 +15,4 @@ def get_all_players(db_path):
     players = []
     for row in rows:
         players.append(Player(row[0], row[1], row[2]))
-        return players
+    return players
