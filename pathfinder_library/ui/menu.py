@@ -1,7 +1,6 @@
 import sqlite3
 from pathfinder_library.database.player_repository import add_player, get_all_players
-from pathfinder_library.database.character_repository import add_character, get_all_characters, get_character_by_id
-
+from pathfinder_library.database.character_repository import add_character, get_all_characters, get_character_by_id, update_character
 
 def show_players(db_path):
     for player in get_all_players(db_path):
@@ -70,6 +69,51 @@ def ask_number(prompt):
             return int(input(prompt))
         except ValueError:
             print("Please enter a whole number.")
+   
+# zorgen dat als er bij edit niets wordt ingevuld in een bepaald veld dat die niet overschreden wordt naar "" ipv de oude waarde
+def ask_text_or_keep(label, current):
+    answer = input(f"{label} [{current}]: ")
+    if answer == "":
+        return current
+    return answer
+
+
+def ask_number_or_keep(label, current):
+    while True:
+        answer = input(f"{label} [{current}]: ")
+        if answer == "":
+            return current
+        try:
+            return int(answer)
+        except ValueError:
+            print("Please enter a whole number.")
+
+
+def edit_character(db_path):
+    show_characters(db_path)
+    character_id = ask_number("Character id: ")
+    character = get_character_by_id(db_path, character_id)
+    if character is None:
+        print("Character not found.")
+    else:
+        print("Press Enter to keep the current value.")
+        character.name = ask_text_or_keep("Name", character.name)
+        character.ancestry = ask_text_or_keep("Ancestry", character.ancestry)
+        character.heritage = ask_text_or_keep("Heritage", character.heritage)
+        character.background = ask_text_or_keep("Background", character.background)
+        character.character_class = ask_text_or_keep("Class", character.character_class)
+        character.level = ask_number_or_keep("Level", character.level)
+        character.strength = ask_number_or_keep("Strength", character.strength)
+        character.dexterity = ask_number_or_keep("Dexterity", character.dexterity)
+        character.constitution = ask_number_or_keep("Constitution", character.constitution)
+        character.intelligence = ask_number_or_keep("Intelligence", character.intelligence)
+        character.wisdom = ask_number_or_keep("Wisdom", character.wisdom)
+        character.charisma = ask_number_or_keep("Charisma", character.charisma)
+        character.armor_class = ask_number_or_keep("Armor class", character.armor_class)
+        character.max_hp = ask_number_or_keep("Max HP", character.max_hp)
+        character.player_id = ask_number_or_keep("Player id", character.player_id)
+        update_character(db_path, character)
+        print("Character updated.")
 
 def show_menu(db_path):
     choice = ""
@@ -98,7 +142,7 @@ def show_menu(db_path):
             elif choice == "5":
                 create_character(db_path)
             elif choice == "6":
-                print("Not available yet.")
+                edit_character(db_path)
             elif choice == "7":
                 print("Not available yet.")
             elif choice == "0":
@@ -107,5 +151,5 @@ def show_menu(db_path):
                 print("Invalid option.")
         except ValueError:
             print("Invalid input: please enter a whole number.")
-        except sqlite3.IntegrityError as error:
+        except sqlite3.Error as error:
             print(f"Not saved: {error}")
