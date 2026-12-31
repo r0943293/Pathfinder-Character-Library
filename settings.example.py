@@ -1,2 +1,1 @@
-# -*- coding: utf-8 -*-
-
+db_path = "C:/path/to/Pathfinder-Character-Library/pathfinder.db"
