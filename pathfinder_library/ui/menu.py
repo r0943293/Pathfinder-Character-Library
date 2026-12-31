@@ -1,6 +1,7 @@
 import sqlite3
 from pathfinder_library.database.player_repository import add_player, get_all_players
 from pathfinder_library.database.character_repository import add_character, get_all_characters, get_character_by_id, update_character
+from pathfinder_library.export import export_characters
 
 def show_players(db_path):
     for player in get_all_players(db_path):
@@ -144,11 +145,18 @@ def show_menu(db_path):
             elif choice == "6":
                 edit_character(db_path)
             elif choice == "7":
-                print("Not available yet.")
+                export_characters(get_all_characters(db_path), "characters.csv")
+                print("Characters exported to characters.csv.")
             elif choice == "0":
                 print("Goodbye!")
             else:
                 print("Invalid option.")
+                
+                
+                
+#Errors
+        except PermissionError:
+            print("Not exported: close characters.csv first.")
         except ValueError:
             print("Invalid input: please enter a whole number.")
         except sqlite3.Error as error:

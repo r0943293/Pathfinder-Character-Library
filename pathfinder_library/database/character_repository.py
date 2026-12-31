@@ -2,10 +2,12 @@ import sqlite3
 from pathfinder_library.models.character import Character
 
 def add_character(db_path, name, ancestry, heritage, background, character_class, level, strength, dexterity, constitution, intelligence, wisdom, charisma, armor_class, max_hp, player_id):
-   connection = sqlite3.connect(db_path)
-   connection.execute("INSERT INTO character(name, ancestry, heritage, background, character_class, level, strength, dexterity, constitution, intelligence, wisdom, charisma, armor_class, max_hp, player_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (name, ancestry, heritage, background, character_class, level, strength, dexterity, constitution, intelligence, wisdom, charisma, armor_class, max_hp, player_id))
-   connection.commit()
-   connection.close()
+    connection = sqlite3.connect(db_path)
+    try:
+        connection.execute("INSERT INTO character(name, ancestry, heritage, background, character_class, level, strength, dexterity, constitution, intelligence, wisdom, charisma, armor_class, max_hp, player_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (name, ancestry, heritage, background, character_class, level, strength, dexterity, constitution, intelligence, wisdom, charisma, armor_class, max_hp, player_id))
+        connection.commit()
+    finally:
+        connection.close()
    
 def get_all_characters(db_path):
     connection = sqlite3.connect(db_path)
@@ -32,26 +34,28 @@ def get_character_by_id(db_path, character_id):
 
 def update_character(db_path, character):
     connection = sqlite3.connect(db_path)
-    connection.execute(
-        "UPDATE character SET name = ?, ancestry = ?, heritage = ?, background = ?, character_class = ?, level = ?, strength = ?, dexterity = ?, constitution = ?, intelligence = ?, wisdom = ?, charisma = ?, armor_class = ?, max_hp = ?, player_id = ? WHERE id = ?",
-        (
-            character.name,
-            character.ancestry,
-            character.heritage,
-            character.background,
-            character.character_class,
-            character.level,
-            character.strength,
-            character.dexterity,
-            character.constitution,
-            character.intelligence,
-            character.wisdom,
-            character.charisma,
-            character.armor_class,
-            character.max_hp,
-            character.player_id,
-            character.character_id,
-        ),
-    )
-    connection.commit()
-    connection.close()
+    try:
+        connection.execute(
+            "UPDATE character SET name = ?, ancestry = ?, heritage = ?, background = ?, character_class = ?, level = ?, strength = ?, dexterity = ?, constitution = ?, intelligence = ?, wisdom = ?, charisma = ?, armor_class = ?, max_hp = ?, player_id = ? WHERE id = ?",
+            (
+                character.name,
+                character.ancestry,
+                character.heritage,
+                character.background,
+                character.character_class,
+                character.level,
+                character.strength,
+                character.dexterity,
+                character.constitution,
+                character.intelligence,
+                character.wisdom,
+                character.charisma,
+                character.armor_class,
+                character.max_hp,
+                character.player_id,
+                character.character_id,
+            ),
+        )
+        connection.commit()
+    finally:
+        connection.close()

@@ -1,10 +1,12 @@
 import sqlite3
 from pathfinder_library.models.player import Player
 def add_player(db_path, name, discord):
-   connection = sqlite3.connect(db_path)
-   connection.execute("INSERT INTO player(name,discord) VALUES(?,?)", (name, discord))
-   connection.commit()
-   connection.close()
+    connection = sqlite3.connect(db_path)
+    try:
+        connection.execute("INSERT INTO player(name, discord) VALUES (?, ?)", (name, discord))
+        connection.commit()
+    finally:
+        connection.close()
    
    
 def get_all_players(db_path):
