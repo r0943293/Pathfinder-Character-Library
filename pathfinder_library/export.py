@@ -1,7 +1,8 @@
 import csv
+from pathfinder_library.database.player_repository import get_player_name
 
-def export_characters(characters, file_name):
-    velden = ["id", "name", "ancestry", "heritage", "background", "class", "level", "strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma", "armor_class", "max_hp", "player_id"]
+def export_characters(db_path, characters, file_name):
+    velden = ["id", "name", "ancestry", "heritage", "background", "class", "level", "strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma", "armor_class", "max_hp", "player_id", "player_name"]
     with open(file_name, "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=velden ,delimiter=";")
         writer.writeheader()
@@ -23,5 +24,6 @@ def export_characters(characters, file_name):
                 "armor_class": character.armor_class,
                 "max_hp": character.max_hp,
                 "player_id": character.player_id,
+                "player_name": get_player_name(db_path, character.player_id),
             })
             

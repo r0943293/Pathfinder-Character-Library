@@ -18,3 +18,12 @@ def get_all_players(db_path):
     for row in rows:
         players.append(Player(row[0], row[1], row[2]))
     return players
+
+def get_player_name(db_path, player_id):
+    connection = sqlite3.connect(db_path)
+    row = connection.execute("SELECT name FROM player WHERE id = ?", (player_id,)).fetchone()
+    connection.close()
+
+    if row is None:
+        return "Unknown"
+    return row[0]

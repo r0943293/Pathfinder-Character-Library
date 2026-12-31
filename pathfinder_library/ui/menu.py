@@ -1,5 +1,5 @@
 import sqlite3
-from pathfinder_library.database.player_repository import add_player, get_all_players
+from pathfinder_library.database.player_repository import add_player, get_all_players, get_player_name
 from pathfinder_library.database.character_repository import add_character, get_all_characters, get_character_by_id, update_character
 from pathfinder_library.export import export_characters
 
@@ -40,7 +40,7 @@ def show_character_details(db_path):
         print(f"Charisma: {character.charisma}")
         print(f"Armor class: {character.armor_class}")
         print(f"Max HP: {character.max_hp}")
-        print(f"Player id: {character.player_id}")
+        print(f"Player: {get_player_name(db_path, character.player_id)} (id {character.player_id})")
 
 
 def create_character(db_path):
@@ -112,6 +112,7 @@ def edit_character(db_path):
         character.charisma = ask_number_or_keep("Charisma", character.charisma)
         character.armor_class = ask_number_or_keep("Armor class", character.armor_class)
         character.max_hp = ask_number_or_keep("Max HP", character.max_hp)
+        show_players(db_path)
         character.player_id = ask_number_or_keep("Player id", character.player_id)
         update_character(db_path, character)
         print("Character updated.")
@@ -145,7 +146,7 @@ def show_menu(db_path):
             elif choice == "6":
                 edit_character(db_path)
             elif choice == "7":
-                export_characters(get_all_characters(db_path), "characters.csv")
+                export_characters(db_path, get_all_characters(db_path), "characters.csv")
                 print("Characters exported to characters.csv.")
             elif choice == "0":
                 print("Goodbye!")
