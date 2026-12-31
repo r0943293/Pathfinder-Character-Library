@@ -20,3 +20,31 @@ def get_all_characters(db_path):
 
    
    
+def get_character_by_id(db_path,character_id):
+    character_stats = ("SELECT id, name, ancestry, heritage, background, character_class, level, strength, dexterity, constitution, intelligence, wisdom, charisma, armor_class, max_hp, player_id FROM character").fetchone()
+  
+def update_character(db_path, character):
+    connection = sqlite3.connect(db_path)
+    connection.execute(
+        "UPDATE character SET name = ?, ancestry = ?, heritage = ?, background = ?, character_class = ?, level = ?, strength = ?, dexterity = ?, constitution = ?, intelligence = ?, wisdom = ?, charisma = ?, armor_class = ?, max_hp = ?, player_id = ? WHERE id = ?",
+        (
+            character.name,
+            character.ancestry,
+            character.heritage,
+            character.background,
+            character.character_class,
+            character.level,
+            character.strength,
+            character.dexterity,
+            character.constitution,
+            character.intelligence,
+            character.wisdom,
+            character.charisma,
+            character.armor_class,
+            character.max_hp,
+            character.player_id,
+            character.character_id,
+        ),
+    )
+    connection.commit()
+    connection.close()
